@@ -32,8 +32,8 @@ table td.label{font-size:13px;text-align:left;padding-left:5px;width:18%}
 .btn{width:100%;background:#1A2E6B;color:#fff;border:none;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin-top:20px}
 .btn-small{flex:1;background:#fff;color:#1A2E6B;border:1.5px solid #1A2E6B;padding:12px;border-radius:10px;font-size:14px;font-weight:bold}
 #qrBox{text-align:center;margin-top:16px;display:none}
-#qrcode{display:inline-block;background:#fff;padding:8px;border:1px solid #eee;border-radius:8px}
-#qrcode img,#qrcode canvas{width:200px!important;height:200px!important}
+#qrcode{display:inline-block;background:#fff;padding:10px;border:1px solid #eee;border-radius:8px}
+#qrcode img,#qrcode canvas{width:260px!important;height:260px!important}
 #qrText{font-size:11px;margin-top:8px;word-break:break-all;text-align:left;background:#f2f2f2;padding:8px;border-radius:8px;color:#555}
 .qr-actions{display:flex;gap:10px;margin-top:12px}
 .view-only input{pointer-events:none;background:#f9f9f9}
@@ -57,9 +57,35 @@ table td.label{font-size:13px;text-align:left;padding-left:5px;width:18%}
 </div>
 <script>
 function getVal(id){return document.getElementById(id).value||''}
-function makeQR(){let p=new URLSearchParams();['date','branch','owner','sphR','cylR','axeR','addR','sphL','cylL','axeL','addL','ipd','lens','guarantee'].forEach(k=>{if(getVal(k))p.set(k,getVal(k))});if(!getVal('owner')){alert('Please fill Customer Name first');return}let base=window.location.origin+window.location.pathname;if(window.location.protocol==='file:'){base='https://mohammedkoko972-creator.github.io/terry/'}let url=base+'?'+p.toString();document.getElementById('qrBox').style.display='block';document.getElementById('qrcode').innerHTML='';document.getElementById('qrText').innerText=url;new QRCode(document.getElementById('qrcode'),{text:url,width:200,height:200});document.getElementById('qrBox').scrollIntoView({behavior:'smooth'})}
+function makeQR(){
+let p=new URLSearchParams();
+if(getVal('date'))p.set('d',getVal('date'));
+if(getVal('branch'))p.set('b',getVal('branch'));
+if(getVal('owner'))p.set('n',getVal('owner'));
+let r=[getVal('sphR'),getVal('cylR'),getVal('axeR'),getVal('addR')].join(',');
+let l=[getVal('sphL'),getVal('cylL'),getVal('axeL'),getVal('addL')].join(',');
+if(r!=='.,,,')p.set('r',r);
+if(l!=='.,,,')p.set('l',l);
+if(getVal('ipd'))p.set('i',getVal('ipd'));
+if(getVal('lens'))p.set('t',getVal('lens'));
+if(getVal('guarantee'))p.set('g',getVal('guarantee'));
+if(!getVal('owner')){alert('Please fill Customer Name first');return}
+let base=window.location.origin+window.location.pathname;
+if(window.location.protocol==='file:'){base='https://mohammedkoko972-creator.github.io/terry/'}
+let url=base+'?'+p.toString();
+document.getElementById('qrBox').style.display='block';
+document.getElementById('qrcode').innerHTML='';
+document.getElementById('qrText').innerText=url;
+new QRCode(document.getElementById('qrcode'),{text:url,width:260,height:260,correctLevel:QRCode.CorrectLevel.L});
+document.getElementById('qrBox').scrollIntoView({behavior:'smooth'})
+}
 function saveQR(){let n=getVal('owner')||'terry';let c=document.querySelector('#qrcode canvas');let im=document.querySelector('#qrcode img');let u='';if(c)u=c.toDataURL('image/png');else if(im)u=im.src;if(!u){alert('Please Generate QR first');return}let a=document.createElement('a');a.href=u;a.download='Terry-QR-'+n+'.png';document.body.appendChild(a);a.click();a.remove()}
-window.onload=function(){let p=new URLSearchParams(window.location.search);if(p.toString().length>0){p.forEach((v,k)=>{let e=document.getElementById(k);if(e)e.value=v});document.getElementById('formBtns').style.display='none';document.body.classList.add('view-only')}}
+window.onload=function(){
+let p=new URLSearchParams(window.location.search);
+if(p.toString().length>0){
+let m={date:'date',branch:'branch',owner:'owner',sphR:'sphR',cylR:'cylR',axeR:'axeR',addR:'addR',sphL:'sphL',cylL:'cylL',axeL:'axeL',addL:'addL',ipd:'ipd',lens:'lens',guarantee:'guarantee',d:'date',b:'branch',n:'owner',i:'ipd',t:'lens',g:'guarantee'};
+p.forEach((v,k)=>{if(k==='r'){let a=v.split(',');['sphR','cylR','axeR','addR'].forEach((id,ix)=>{let e=document.getElementById(id);if(e)e.value=a[ix]||''})}else if(k==='l'){let a=v.split(',');['sphL','cylL','axeL','addL'].forEach((id,ix)=>{let e=document.getElementById(id);if(e)e.value=a[ix]||''})}else{let id=m[k];let e=id?document.getElementById(id):null;if(e)e.value=v}});
+document.getElementById('formBtns').style.display='none';document.body.classList.add('view-only')}}
 </script>
 </body>
 </html>
