@@ -33,7 +33,7 @@ table td.label{font-size:13px;text-align:left;padding-left:5px;width:18%}
 .btn-small{flex:1;background:#fff;color:#1A2E6B;border:1.5px solid #1A2E6B;padding:12px;border-radius:10px;font-size:14px;font-weight:bold}
 #qrBox{text-align:center;margin-top:16px;display:none}
 #qrcode{display:inline-block;background:#fff;padding:10px;border:1px solid #eee;border-radius:8px}
-#qrcode img,#qrcode canvas{width:260px!important;height:260px!important}
+#qrcode img,#qrcode canvas{width:280px!important;height:280px!important}
 #qrText{font-size:11px;margin-top:8px;word-break:break-all;text-align:left;background:#f2f2f2;padding:8px;border-radius:8px;color:#555}
 .qr-actions{display:flex;gap:10px;margin-top:12px}
 .view-only input{pointer-events:none;background:#f9f9f9}
@@ -51,7 +51,7 @@ table td.label{font-size:13px;text-align:left;padding-left:5px;width:18%}
 <div class="name-input"><input id="owner"></div>
 <div class="field">Lens Type<input id="lens"></div>
 <div class="field">Guarantee<input id="guarantee"></div>
-<div id="formBtns"><button class="btn" onclick="makeQR()">Generate QR - Open Terry Site</button>
+<div id="formBtns"><button class="btn" id="genBtn" onclick="makeQR()">Generate QR - Open Terry Site</button>
 <div id="qrBox"><div id="qrcode"></div><div id="qrText"></div><div class="qr-actions"><button class="btn-small" onclick="saveQR()">Save QR Image</button><button class="btn-small" onclick="window.print()">Print QR</button></div></div></div>
 <button class="btn" onclick="window.print()" style="background:#fff;color:#1A2E6B;border:1.5px solid #1A2E6B">Print</button>
 </div>
@@ -59,16 +59,24 @@ table td.label{font-size:13px;text-align:left;padding-left:5px;width:18%}
 function getVal(id){return document.getElementById(id).value||''}
 function enc(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
-function makeQR(){
+async function makeQR(){
 if(!getVal('owner')){alert('Please fill Customer Name first');return}
+document.getElementById('genBtn').innerText='Making QR... Please wait';
 let data=[getVal('date'),getVal('branch'),getVal('owner'),getVal('sphR'),getVal('cylR'),getVal('axeR'),getVal('addR'),getVal('sphL'),getVal('cylL'),getVal('axeL'),getVal('addL'),getVal('ipd'),getVal('lens'),getVal('guarantee')].join('|');
 let base=window.location.origin+window.location.pathname;
 if(window.location.protocol==='file:'){base='https://terry-optics.github.io/terry/'}
-let url=base+'?q='+enc(data);
+let longUrl=base+'?q='+enc(data);
+let qrUrl=longUrl;
+try{
+let r=await fetch('https://is.gd/create.php?format=simple&url='+encodeURIComponent(longUrl));
+let t=await r.text();
+if(t && t.indexOf('http')===0){qrUrl=t.trim()}
+}catch(e){}
 document.getElementById('qrBox').style.display='block';
 document.getElementById('qrcode').innerHTML='';
-document.getElementById('qrText').innerText=url;
-new QRCode(document.getElementById('qrcode'),{text:url,width:260,height:260,correctLevel:QRCode.CorrectLevel.L});
+document.getElementById('qrText').innerText=qrUrl;
+new QRCode(document.getElementById('qrcode'),{text:qrUrl,width:280,height:280,correctLevel:QRCode.CorrectLevel.L});
+document.getElementById('genBtn').innerText='Generate QR - Open Terry Site';
 document.getElementById('qrBox').scrollIntoView({behavior:'smooth'})
 }
 function saveQR(){let n=getVal('owner')||'terry';let c=document.querySelector('#qrcode canvas');let im=document.querySelector('#qrcode img');let u='';if(c)u=c.toDataURL('image/png');else if(im)u=im.src;if(!u){alert('Please Generate QR first');return}let a=document.createElement('a');a.href=u;a.download='Terry-QR-'+n+'.png';document.body.appendChild(a);a.click();a.remove()}
