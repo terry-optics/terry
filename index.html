@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Terry - Prescription</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f6f6f6;padding:0;padding-bottom:24px}
+.wrap{max-width:430px;margin:0 auto;background:#fff;padding:14px 12px 24px;min-height:100vh}
+.logo{text-align:center;margin-bottom:10px}
+.logo img{width:130px;max-width:60%;display:block;margin:0 auto}
+.logo h1{font-size:26px;letter-spacing:6px;color:#1A2E6B;margin-top:2px}
+.logo p{font-size:11px;letter-spacing:3px;color:#888}
+.top{display:flex;gap:10px;margin-bottom:14px}
+.top .f{flex:1;min-width:0}
+.top label{display:block;font-size:15px;margin-bottom:2px;color:#333}
+.top input{width:100%;border:none;border-bottom:1.5px solid #333;outline:none;font-size:16px;padding:6px 2px;background:transparent}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+table td, table th{border:1.5px solid #1A2E6B;padding:0;height:44px;text-align:center}
+table th{font-size:14px;font-weight:600}
+table td input{width:100%;height:100%;border:none;outline:none;text-align:center;font-size:16px;padding:0 2px}
+table td.label{font-size:14px;text-align:left;padding-left:6px;width:20%}
+.bottom-row{display:flex}
+.bottom-row .ipd{border:1.5px solid #1A2E6B;border-top:none;height:44px;display:flex;align-items:center;flex:1;min-width:0}
+.bottom-row .ipd span{padding:0 6px;font-size:14px;white-space:nowrap}
+.bottom-row .ipd input{flex:1;min-width:0;border:none;outline:none;font-size:16px;height:100%;text-align:center;padding:0 2px}
+.name-label{flex:1.4;border:1.5px solid #1A2E6B;border-top:none;border-left:none;display:flex;align-items:center;padding:0 6px;font-size:14px;white-space:nowrap}
+.name-input{border:1.5px solid #1A2E6B;border-top:none;height:44px}
+.name-input input{width:100%;height:100%;border:none;outline:none;font-size:16px;padding:0 8px}
+.field{margin-top:18px;font-size:15px}
+.field input{width:100%;border:none;border-bottom:1.5px solid #333;outline:none;font-size:16px;padding:6px 2px;margin-top:2px}
+.btn{width:100%;background:#1A2E6B;color:#fff;border:none;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
+.btn:active{opacity:0.9}
+.btn-small{flex:1;background:#fff;color:#1A2E6B;border:1.5px solid #1A2E6B;padding:12px;border-radius:10px;font-size:14px;font-weight:bold;cursor:pointer}
+#qrBox{text-align:center;margin-top:16px;display:none}
+#qrcode{display:inline-block;background:#fff;padding:8px;border:1px solid #eee;border-radius:8px}
+#qrcode img, #qrcode canvas{width:200px!important;height:200px!important}
+#qrText{font-size:11px;margin-top:8px;word-break:break-all;text-align:left;background:#f2f2f2;padding:8px;border-radius:8px;color:#555}
+.qr-actions{display:flex;gap:10px;margin-top:12px}
+.view-only input{pointer-events:none;background:#f9f9f9}
+@media(max-width:360px){
+  table td.label{font-size:13px}
+  table th{font-size:13px}
+  .logo h1{font-size:22px}
+}
+@media print{
+  body{background:#fff}
+  .btn,.btn-small,#qrText{display:none!important}
+  #qrBox{display:block!important}
+  .wrap{max-width:100%;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="logo">
+  <img src="logo.jpg" onerror="this.style.display='none'">
+  <h1>TERRY</h1>
+  <p>OPTICS</p>
+</div>
+
+<div class="top">
+  <div class="f"><label>Date</label><input id="date"></div>
+  <div class="f"><label>Branch
